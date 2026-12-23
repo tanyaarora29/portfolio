@@ -76,6 +76,8 @@
   .entry-stats span { background: var(--bg-alt); color: #fff; font-size: 0.78rem; font-weight: 600; padding: 3px 12px; border-radius: 20px; }
   /* Line-break helper between capsules: hidden on desktop, active on mobile */
   .entry-stats .stat-break { display: none; }
+  .entry-text .e-period { color: var(--slate); font-size: 0.88rem; font-weight: 400; margin-top: 2px; }
+  .e-desc .d-short { display: none; }
   .entry.edu { align-items: center; }
   .entry.edu .logo-badge { margin-top: 0; }
 
@@ -165,6 +167,11 @@
     .logo-badge { border-radius: 18px; padding: 6px; }
     .entry-stats span, .project-topic { font-size: max(0.75rem, 10px); }
     .entry-text .e-desc, .entry-text .e-course { font-size: 1rem; }
+
+    /* experience: one-sentence descriptions on small screens */
+    .e-desc .d-full { display: none; }
+    .e-desc .d-short { display: inline; }
+    .entry-text .e-period { color: #55697f; }
 
     /* education capsules: first two on one line, third on the next line */
     .entry-stats { gap: 6px; }
@@ -294,16 +301,16 @@
 </div>
 <section id="experience">
   <h2 class="section-title">Experience<span class="dot">.</span></h2>
-  <div class="entry"><div class="logo-badge big"><img src="images/smu.png" alt="SMU" style="transform: scale(1);"></div><div class="entry-text"><div class="e-role">Data Analyst Intern</div><div class="e-org">Office of the Provost, Singapore Management University</div><div class="e-desc">Analyzing SMU&rsquo;s performance in the QS World University Rankings, supporting ranking improvement strategies and preparing data submissions for the next ranking cycle.</div></div></div>
-  <div class="entry"><div class="logo-badge wide"><img src="images/eyp.png" alt="EY-Parthenon"></div><div class="entry-text"><div class="e-role">Senior Analyst </div><div class="e-org">EY-Parthenon, India</div><div class="e-desc">Supported strategic and investment decision-making for clients across education, energy, infrastructure, and private equity through data-driven market research, competitive analysis, and actionable recommendations.</div></div></div>
-  <div class="entry"><div class="logo-badge"><img src="images/ey.png" alt="EY" style="transform: scale(0.8);"></div><div class="entry-text"><div class="e-role">Financial Services &amp; Risk Management Intern</div><div class="e-org">Ernst &amp; Young (EY), India</div><div class="e-desc">Evaluated financial performance through ratio-based benchmarking and analyzed India's evolving digital lending landscape to identify key trends and insights.</div></div></div>
-  <div class="entry"><div class="logo-badge big"><img src="images/niti.png" alt="NITI Aayog"></div><div class="entry-text"><div class="e-role">Research Intern </div><div class="e-org">NITI Aayog, India</div><div class="e-desc">Analyzed energy trade and public finance, translating trade and budget data into evidence-based policy recommendations.</div></div></div>
+  <div class="entry"><div class="logo-badge big"><img src="images/smu.png" alt="SMU" style="transform: scale(1);"></div><div class="entry-text"><div class="e-role">Data Analyst Intern</div><div class="e-org">Office of the Provost, Singapore Management University</div><div class="e-period">Jun 2026 &ndash; Dec 2026</div><div class="e-desc"><span class="d-full">Analyzing SMU&rsquo;s performance in the QS World University Rankings, supporting ranking improvement strategies and preparing data submissions for the next ranking cycle.</span><span class="d-short">Supporting SMU&rsquo;s QS ranking improvement strategy.</span></div></div></div>
+  <div class="entry"><div class="logo-badge wide"><img src="images/eyp.png" alt="EY-Parthenon"></div><div class="entry-text"><div class="e-role">Senior Analyst </div><div class="e-org">EY-Parthenon, India</div><div class="e-period">Jul 2024 &ndash; Sep 2025</div><div class="e-desc"><span class="d-full">Supported strategic and investment decision-making for clients across education, energy, infrastructure, and private equity through data-driven market research, competitive analysis, and actionable recommendations.</span><span class="d-short">Delivered research and recommendations for strategy and investment clients.</span></div></div></div>
+  <div class="entry"><div class="logo-badge"><img src="images/ey.png" alt="EY" style="transform: scale(0.8);"></div><div class="entry-text"><div class="e-role">Financial Services &amp; Risk Management Intern</div><div class="e-org">Ernst &amp; Young (EY), India</div><div class="e-period">Aug 2023 &ndash; Oct 2023</div><div class="e-desc"><span class="d-full">Evaluated financial performance through ratio-based benchmarking and analyzed India's evolving digital lending landscape to identify key trends and insights.</span><span class="d-short">Benchmarked financial ratios and researched digital lending in India.</span></div></div></div>
+  <div class="entry"><div class="logo-badge big"><img src="images/niti.png" alt="NITI Aayog"></div><div class="entry-text"><div class="e-role">Research Intern </div><div class="e-org">NITI Aayog, India</div><div class="e-period">Jun 2023 &ndash; Jul 2023</div><div class="e-desc"><span class="d-full">Analyzed energy trade and public finance, translating trade and budget data into evidence-based policy recommendations.</span><span class="d-short">Researched energy trade and public finance for policy recommendations.</span></div></div></div>
 </section>
 <section class="alt-bg" id="education">
   <div class="inner">
     <h2 class="section-title">Education<span class="dot">.</span></h2>
-    <div class="entry edu"><div class="logo-badge big"><img src="images/smu.png" alt="SMU" style="transform: scale(1);"></div><div class="entry-text"><div class="e-role">Master of IT in Business (Data Science &amp; Analytics Track)</div><div class="e-org">Singapore Management University &middot; 2026 &ndash; 2027</div><div class="entry-stats"><span>GPA: 3.93 / 4.0</span></div><div class="e-course"><b>Relevant Coursework:</b> Statistical Thinking for Data Science, Computational Thinking with Python, Query Processing, Spreadsheet Modelling, Applied Machine Learning.</div></div></div>
-    <div class="entry edu"><div class="logo-badge"><img src="images/lsr.png" alt="LSR"></div><div class="entry-text"><div class="e-role">Bachelor of Commerce (Honours) with Economics</div><div class="e-org">Lady Shri Ram College for Women, University of Delhi &middot; 2021 &ndash; 2024</div><div class="entry-stats"><span>GPA: 8.92 / 10</span><span>Top 6% of class</span><i class="stat-break"></i><span>Rank 7 / 116</span></div><div class="e-course"><b>Relevant Coursework:</b> Business Mathematics, Computer Applications in Business, Financial Management, Entrepreneurship, Marketing, Fundamentals of Investment, International Business.</div></div></div>
+    <div class="entry edu"><div class="logo-badge big"><img src="images/smu.png" alt="SMU" style="transform: scale(1);"></div><div class="entry-text"><div class="e-role">Master of IT in Business (Data Science &amp; Analytics Track)</div><div class="e-org">Singapore Management University</div><div class="e-period">2026 &ndash; 2027</div><div class="entry-stats"><span>GPA: 3.93 / 4.0</span></div><div class="e-course"><b>Relevant Coursework:</b> Statistical Thinking for Data Science, Computational Thinking with Python, Query Processing, Spreadsheet Modelling, Applied Machine Learning.</div></div></div>
+    <div class="entry edu"><div class="logo-badge"><img src="images/lsr.png" alt="LSR"></div><div class="entry-text"><div class="e-role">Bachelor of Commerce (Honours) with Economics</div><div class="e-org">Lady Shri Ram College for Women, University of Delhi</div><div class="e-period">2021 &ndash; 2024</div><div class="entry-stats"><span>GPA: 8.92 / 10</span><span>Top 6% of class</span><i class="stat-break"></i><span>Rank 7 / 116</span></div><div class="e-course"><b>Relevant Coursework:</b> Business Mathematics, Computer Applications in Business, Financial Management, Entrepreneurship, Marketing, Fundamentals of Investment, International Business.</div></div></div>
   </div>
 </section>
 <section id="projects">
