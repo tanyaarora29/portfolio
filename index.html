@@ -192,6 +192,15 @@ h2 .dot{color:#8A704C}
 }
 /* Soft, gradual banner fade into the page */
 .hero-banner img{filter:brightness(1.03);-webkit-mask-image:linear-gradient(to bottom,#000 45%,rgba(0,0,0,.91) 57%,rgba(0,0,0,.72) 68%,rgba(0,0,0,.48) 78%,rgba(0,0,0,.24) 87%,rgba(0,0,0,.07) 95%,transparent);mask-image:linear-gradient(to bottom,#000 45%,rgba(0,0,0,.91) 57%,rgba(0,0,0,.72) 68%,rgba(0,0,0,.48) 78%,rgba(0,0,0,.24) 87%,rgba(0,0,0,.07) 95%,transparent)}
+/* Pull the homepage content up over the banner */
+.hero{position:relative;z-index:1;margin:-7vw auto 0}
+
+@media (max-width:640px) and (orientation:portrait){
+  .hero{margin-top:-12vw}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .hero{margin-top:-12vh}
+}
 </style>
 </head>
 <body>
