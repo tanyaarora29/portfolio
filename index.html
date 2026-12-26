@@ -6,7 +6,7 @@
 <title>Tanya Arora</title>
 <link rel="icon" type="image/png" sizes="625x625" href="./favicon-white.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&family=Instrument+Sans:wght@500;700&family=Instrument+Serif:ital@1&display=swap">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--navy:#12345A;--gold:#D9A62E;--ink:#1E2A36;--muted:#55677A;--bg:#FBFBF9;--tint:#F1F3F6;--line:#E2E6EB}
@@ -22,13 +22,18 @@ nav ul{display:flex;gap:30px;list-style:none}
 nav ul a{color:var(--muted);font-weight:500}
 nav ul a:hover{color:var(--navy)}
 .menu-btn{display:none;background:none;border:0;color:var(--navy);cursor:pointer}
-.hero-banner img{width:100%;height:23vw;object-fit:cover;object-position:center 85%}
-.hero-intro{text-align:center;padding:32px 24px 44px;border-bottom:1px solid var(--line)}
-.photo{width:min(18vw,360px);height:min(18vw,360px);margin:calc(min(18vw,360px) * -.62) auto 12px;position:relative;border-radius:50%;border:6px solid #fff;overflow:hidden;box-shadow:0 8px 24px rgba(18,52,90,.18)}
+.hero-banner img{width:100%;max-width:1040px;height:auto;margin:0 auto;opacity:.65;mix-blend-mode:multiply}
+.hero{max-width:1120px;margin:0 auto;padding:48px 24px;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+h1{font:700 clamp(2.2rem,4.2vw,3.5rem)/1.08 'Instrument Sans',sans-serif;letter-spacing:-.03em;color:#1B1D24}
+h1 em{font-family:'Instrument Serif',serif;font-weight:400;color:#1F4FB8;letter-spacing:-.01em;font-size:1.12em}
+.about{color:var(--muted);font-size:1.15rem;margin:22px 0 28px;max-width:34em}
+.hero .btn{margin:0 8px 8px 0}
+.hero-side{text-align:center}
+.photo{width:min(100%,340px);aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:hidden;border:8px solid var(--bg);outline:1px solid #9FB0D6}
 .photo img{width:100%;height:100%;object-fit:cover}
-h1{font-size:2.9rem;line-height:1.1}
-.hero-lead{font-size:1.2rem;font-weight:600;color:var(--navy);margin-top:6px}
-.hero-sub{color:var(--muted);margin:2px 0 20px}
+.worked{margin:28px 0 14px;color:#1F4FB8;font-weight:600}
+.logos{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap}
+.logos img{height:44px;max-width:96px;object-fit:contain;filter:grayscale(1);mix-blend-mode:multiply}
 .btn{display:inline-block;padding:12px 28px;border:1px solid var(--navy);border-radius:6px;background:var(--navy);color:#fff;font:600 1rem 'Source Sans 3',sans-serif;cursor:pointer}
 .btn:hover{background:#1D4E80}
 .btn.outline{background:transparent;color:var(--navy)}
@@ -71,7 +76,9 @@ figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 8px;color
 figure:hover figcaption,figure.show figcaption{opacity:1}
 .wide{grid-column:span 2;grid-row:span 2}
 .tall{grid-row:span 2}
-.collapsed .travel figure:nth-child(n+4),.collapsed .block+.block{display:none}
+.toggle{display:none}
+.more{margin-bottom:18px}
+[hidden]{display:none!important}
 .contact{background:var(--navy);color:#eef2f6;text-align:center}
 .contact h2{color:#fff}
 .contact h2::after{margin-left:auto;margin-right:auto}
@@ -86,15 +93,21 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   .menu-btn{display:block;width:44px;height:44px;font-size:1.8rem}
   nav ul.open{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;background:#fff;padding:4px 20px;border-bottom:1px solid var(--line)}
   nav ul.open a{display:block;padding:12px 0}
-  .hero-banner img{height:auto}
-  .hero-intro{padding:16px 20px 32px}
-  .photo{width:136px;height:136px;margin:-40px auto 16px}
-  h1{font-size:2.5rem}
-  .hero-lead span{display:block}
-  .sep{font-size:0}
+  .hero{grid-template-columns:1fr;gap:24px;padding:28px 20px}
+  .hero-side{order:-1}
+  .hero-text{text-align:center}
+  .photo{width:180px}
+  .worked{margin:18px 0 10px}
+  .logos{gap:18px}
+  .logos img{height:30px;max-width:66px}
   .wrap{padding:36px 16px}
   .entry{gap:12px;padding:14px}
-  .logo{flex-basis:80px;height:80px}
+  .logo{flex-basis:64px;height:64px}
+  .entry>div:nth-child(2){flex:1;min-width:0}
+  .toggle{display:flex;flex:0 0 40px;height:40px;align-self:flex-end;align-items:center;justify-content:center;background:none;border:1px solid var(--line);border-radius:50%;cursor:pointer}
+  .toggle::before{content:"";width:9px;height:9px;border:solid var(--navy);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+  .entry.open .toggle::before{transform:translateY(2px) rotate(225deg)}
+  .has-toggle:not(.open) .desc{display:none}
   .grid{grid-template-columns:1fr}
   .travel{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px;gap:10px}
   .art{grid-template-columns:repeat(2,1fr);gap:10px}
@@ -119,13 +132,20 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   </nav>
 </header>
 
-<div class="hero-banner" id="home"><img src="images/banner.jpg" alt="Journeying from Delhi to Singapore"></div>
-<div class="hero-intro">
-  <div class="photo"><img src="images/photo.jpg" alt="Tanya Arora"></div>
-  <h1>Tanya Arora</h1>
-  <p class="hero-lead"><span>Master of IT in Business (MITB)</span><span class="sep"> &middot; </span><span>Data Science &amp; Analytics</span></p>
-  <p class="hero-sub">Transforming complex data into meaningful insights and strategic decisions.</p>
-  <a href="#contact" class="btn">Let&#39;s connect</a>
+<div class="hero-banner" id="home"><img src="images/banner.png" alt="Journeying from Delhi to Singapore"></div>
+<div class="hero">
+  <div class="hero-text">
+    <h1>Transforming complex data into meaningful insights and <em>strategic decisions.</em></h1>
+    <!-- ABOUT ME: replace the text inside this paragraph -->
+    <p class="about">[About me: add 2&ndash;3 sentences on who you are, what you do best and the roles you are looking for.]</p>
+    <a href="#projects" class="btn">View my projects</a>
+    <a href="#contact" class="btn outline">Let&#39;s connect</a>
+  </div>
+  <div class="hero-side">
+    <div class="photo"><img src="images/photo.jpg" alt="Tanya Arora"></div>
+    <p class="worked">Where I&#39;ve worked</p>
+    <div class="logos"><img src="images/smu.png" alt="SMU"><img src="images/eyp.png" alt="EY-Parthenon"><img src="images/ey.png" alt="EY"><img src="images/niti.png" alt="NITI Aayog"></div>
+  </div>
 </div>
 
 <section id="experience"><div class="wrap">
@@ -166,7 +186,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   <div class="block">
     <h3>Travelling &amp; Photography</h3>
     <p class="note">I love exploring new places and capturing the stories they hold through my lens. Shot on Sony ZV-E10 and iPhone.</p>
-    <div class="travel">
+    <button type="button" class="btn outline more" aria-expanded="false" aria-controls="travel">See more</button>
+    <div class="travel" id="travel" hidden>
       <figure class="wide"><img src="images/travel1.jpg" alt="Oberoi Udaivilas, Udaipur" loading="lazy"><figcaption>Oberoi Udaivilas, Udaipur</figcaption></figure>
       <figure class="tall"><img src="images/travel6.jpg" alt="Hawa Mahal, Jaipur" loading="lazy"><figcaption>Hawa Mahal, Jaipur</figcaption></figure>
       <figure class="tall"><img src="images/travel7.jpg" alt="Singapore" loading="lazy"><figcaption>Singapore</figcaption></figure>
@@ -180,7 +201,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   <div class="block">
     <h3>Art</h3>
     <p class="note">Art is my creative outlet, a space where I slow down, reflect, and recharge away from the pace of everyday life.</p>
-    <div class="art">
+    <button type="button" class="btn outline more" aria-expanded="false" aria-controls="art">See more</button>
+    <div class="art" id="art" hidden>
       <figure><img src="images/art1.jpg" alt="Inner Light" style="object-position:center 28%" loading="lazy"><figcaption>Inner Light</figcaption></figure>
       <figure><img src="images/art2.jpg" alt="Wander Within" style="object-position:center 72%" loading="lazy"><figcaption>Wander Within</figcaption></figure>
       <figure><img src="images/art3.jpg" alt="Dreamwoven" style="object-position:center 70%" loading="lazy"><figcaption>Dreamwoven</figcaption></figure>
@@ -189,7 +211,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
       <figure><img src="images/art6.jpg" alt="Botanical Bloom" loading="lazy"><figcaption>Botanical Bloom</figcaption></figure>
     </div>
   </div>
-  <div class="center"><button type="button" class="btn outline more" hidden></button></div>
 </div></section>
 
 <section id="contact" class="contact"><div class="wrap">
@@ -216,20 +237,24 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
       if (!open) item.classList.add('show');
     });
   });
-  const hobbies = document.getElementById('hobbies');
-  const more = hobbies.querySelector('.more');
-  const setHobbies = closed => {
-    hobbies.classList.toggle('collapsed', closed);
-    more.setAttribute('aria-expanded', !closed);
-    more.textContent = closed ? 'See more photos and art' : 'Show less';
-  };
-  more.hidden = false;
-  more.addEventListener('click', () => {
-    const closed = !hobbies.classList.contains('collapsed');
-    setHobbies(closed);
-    if (closed) hobbies.scrollIntoView();
+  document.querySelectorAll('.more').forEach(more => {
+    const gallery = document.getElementById(more.getAttribute('aria-controls'));
+    more.addEventListener('click', () => {
+      gallery.hidden = !gallery.hidden;
+      more.setAttribute('aria-expanded', !gallery.hidden);
+      more.textContent = gallery.hidden ? 'See more' : 'See less';
+    });
   });
-  setHobbies(true);
+  document.querySelectorAll('.entry').forEach(entry => {
+    const t = document.createElement('button');
+    t.type = 'button';
+    t.className = 'toggle';
+    t.setAttribute('aria-label', 'Show or hide details');
+    t.setAttribute('aria-expanded', 'false');
+    t.addEventListener('click', () => t.setAttribute('aria-expanded', entry.classList.toggle('open')));
+    entry.append(t);
+    entry.classList.add('has-toggle');
+  });
 </script>
 </body>
 </html>
