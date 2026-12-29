@@ -146,9 +146,9 @@ body>footer{text-align:center;padding:28px 16px;background:var(--navy);border-to
   
 /* Desktop: longer text lines, photo further right */
 @media (min-width:861px) and (min-height:501px){
-  .hero{max-width:1280px;grid-template-columns:1.5fr 1fr}
+  .hero{max-width:1280px;grid-template-columns:minmax(0,42em) min(390px,46vh);justify-content:center;gap:64px}
   .about{max-width:42em}
-  .photo{margin:0 0 0 auto}
+  .photo{margin:0 auto}
 }
 </style>
 </head>
