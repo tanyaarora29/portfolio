@@ -150,6 +150,20 @@ body>footer{text-align:center;padding:28px 16px;background:var(--navy);border-to
   .about{max-width:42em}
   .photo{margin:0 auto}
 }
+/* Phone, upright: less text, more compact */
+@media (max-width:640px) and (orientation:portrait){
+  .about .extra{display:none}
+  .about{font-size:.95rem;line-height:1.5;margin:10px 0 14px}
+  .photo{--size:min(160px,22vh)}
+  h1{font-size:clamp(1.5rem,7vw,2rem)}
+}
+
+/* Phone, sideways: longer lines, text and photo closer */
+@media (orientation:landscape) and (max-height:500px){
+  .hero{grid-template-columns:minmax(0,34em) min(220px,55vh);justify-content:center;gap:32px}
+  .about{max-width:none;font-size:.9rem;line-height:1.5;margin:8px 0 12px}
+  .photo{--size:min(220px,55vh);margin:0 auto}
+}
 </style>
 </head>
 <body>
