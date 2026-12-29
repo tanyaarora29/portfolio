@@ -143,6 +143,13 @@ body>footer{text-align:center;padding:28px 16px;background:var(--navy);border-to
   .photo{--size:min(240px,60vh,100%);--ring:5px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  
+/* Desktop: longer text lines, photo further right */
+@media (min-width:861px) and (min-height:501px){
+  .hero{max-width:1280px;grid-template-columns:1.5fr 1fr}
+  .about{max-width:42em}
+  .photo{margin:0 0 0 auto}
+}
 </style>
 </head>
 <body>
@@ -173,7 +180,7 @@ body>footer{text-align:center;padding:28px 16px;background:var(--navy);border-to
   <div class="hero">
     <div class="hero-text">
       <h1>Transforming data into meaningful insights and <em>strategic decisions.</em></h1>
-      <p class="about">I'm Tanya, a Data Science & Analytics candidate at Singapore Management University (SMU) with a background in strategy consulting at EY-Parthenon. I combine business acumen with analytical and technical skills in Python, SQL, and statistical modelling to solve business problems and drive data-informed decisions.</p>
+      <p class="about">I'm Tanya, a Data Science & Analytics candidate at Singapore Management University (SMU) with a background in strategy consulting at EY-Parthenon. I combine business acumen with analytical and technical skills in Python, SQL, and statistical modelling to solve complex problems and drive informed decisions.</p>
       <a href="#contact" class="btn">Let&#39;s connect</a>
     </div>
     <div class="hero-side">
